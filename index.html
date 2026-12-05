@@ -12,6 +12,9 @@
     --card-bg: #FFFFFF;
     --muted: #6a4a56;
   }
+  html {
+    scroll-behavior: smooth;
+  }
   body {
     font-family: Georgia, 'Times New Roman', serif;
     color: var(--dark);
@@ -20,6 +23,193 @@
     margin: 0 auto;
     padding: 56px 32px 80px;
     line-height: 1.6;
+  }
+
+  /* ---------- top bar links ---------- */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .topbar-links {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .gh-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--dark);
+    background: var(--card-bg);
+    border: 1px solid rgba(36,16,25,0.15);
+    border-radius: 999px;
+    padding: 7px 16px 7px 12px;
+    text-decoration: none;
+    transition: border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .gh-link:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 2px 6px rgba(36,16,25,0.1);
+  }
+  .gh-link svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+    flex-shrink: 0;
+  }
+
+  /* ---------- results ---------- */
+  table.results {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14.5px;
+    margin: 14px 0;
+  }
+  table.results th {
+    text-align: left;
+    font-size: 11px;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 2px solid var(--dark);
+    padding: 7px 8px;
+  }
+  table.results td {
+    border-bottom: 1px solid rgba(36,16,25,0.1);
+    padding: 8px;
+  }
+  table.results td.win { font-weight: 700; color: var(--accent); }
+  .result-fig {
+    margin: 16px 0 0;
+  }
+  .result-fig img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border: 1px solid rgba(36,16,25,0.12);
+    border-radius: 12px;
+    background: #FFFFFF;
+  }
+  .result-fig figcaption {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+
+  /* ---------- left navigation ---------- */
+  .sidenav {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--card-bg);
+  }
+  .sidenav-title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 14px 0;
+  }
+  .sidenav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .sidenav a {
+    display: block;
+    padding: 8px 12px;
+    margin-bottom: 2px;
+    border-radius: 8px;
+    font-size: 14px;
+    color: var(--muted);
+    text-decoration: none;
+    border-left: 3px solid transparent;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .sidenav a:hover {
+    background: var(--light-bg);
+    color: var(--accent);
+    border-left-color: var(--accent-mid);
+  }
+  .sidenav a.active {
+    background: var(--light-bg);
+    color: var(--accent);
+    font-weight: 700;
+    border-left-color: var(--accent);
+  }
+  /* offset anchors so headings clear the top of the viewport */
+  h2[id] {
+    scroll-margin-top: 24px;
+  }
+
+  /* wide screens: fixed column down the left */
+  @media (min-width: 1000px) {
+    .sidenav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 232px;
+      height: 100vh;
+      overflow-y: auto;
+      padding: 56px 20px;
+      box-sizing: border-box;
+      border-right: 1px solid rgba(233,30,140,0.25);
+    }
+    body {
+      box-sizing: border-box;
+      max-width: 824px;
+      margin-left: max(232px, calc(50% - 296px));
+      margin-right: auto;
+    }
+  }
+
+  /* narrow screens: horizontal scrolling strip at the top */
+  @media (max-width: 999px) {
+    .sidenav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding: 10px 16px;
+      border-bottom: 1px solid rgba(233,30,140,0.25);
+      box-shadow: 0 1px 4px rgba(36,16,25,0.06);
+    }
+    .sidenav-title {
+      display: none;
+    }
+    .sidenav ul {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .sidenav a {
+      white-space: nowrap;
+      margin-bottom: 0;
+      border-left: none;
+      border-bottom: 3px solid transparent;
+      border-radius: 8px 8px 0 0;
+    }
+    .sidenav a:hover,
+    .sidenav a.active {
+      border-left: none;
+      border-bottom-color: var(--accent);
+    }
+    body {
+      padding-top: 24px;
+    }
+    h2[id] {
+      scroll-margin-top: 64px;
+    }
   }
   h1 {
     font-size: 36px;
@@ -190,6 +380,21 @@
 </head>
 <body>
 
+<nav class="sidenav" aria-label="Section navigation">
+  <p class="sidenav-title">On this page</p>
+  <ul>
+    <li><a href="slides.html">Slides &rarr;</a></li>
+    <li><a href="team.html">Team &rarr;</a></li>
+    <li><a href="#overview">Project Overview</a></li>
+    <li><a href="#research-questions">Research Questions</a></li>
+    <li><a href="#dataset">Dataset</a></li>
+    <li><a href="#methods">Methods</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#archive">Archive</a></li>
+    <li><a href="#license">License</a></li>
+  </ul>
+</nav>
+
 <div style="text-align:right">
   <img src="assets/uwaterloo_wim_transparent.png" alt="University of Waterloo and Women in Mathematics logos" style="height:64px;width:auto">
 </div>
@@ -200,36 +405,115 @@
 
 <p class="subtitle">Research code and materials for the Women in Mathematics Directed Research Program (WiM DRP), Faculty of Mathematics - Computer Science, University of Waterloo, Fall 2026. Project team: The Outliers.</p>
 
+<p class="topbar-links">
+  <a class="gh-link" href="https://github.com/Nafisatibrahim/unsupervised-fraud-detection-the-outliers" target="_blank" rel="noopener">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
+    GitHub code
+  </a>
+</p>
+
 <hr>
 
-<h2>Project Overview</h2>
+<h2 id="overview">Project Overview</h2>
 <p>Financial fraud is difficult to identify because fraudulent transactions are rare, evolving, and often poorly represented by reliable labels. This project investigates whether unsupervised anomaly detection can identify potentially fraudulent transactions without using fraud labels during model training.</p>
 <p>We compare two primary methods, Isolation Forest and Local Outlier Factor (LOF), on the IEEE-CIS Fraud Detection dataset. Autoencoders are included as a stretch goal. Labels are withheld during training and are used only after scoring for evaluation and analysis.</p>
 
-<h2>Research Question</h2>
+<h2 id="research-questions">Research Questions</h2>
 <ol>
   <li><b>RQ1:</b> How effectively can Isolation Forest and Local Outlier Factor identify fraudulent transactions in the IEEE-CIS Fraud Detection dataset without using fraud labels during training?</li>
   <li><b>RQ2:</b> How does detection quality (precision-recall AUC, ROC AUC, and precision at a fixed review budget) compare between the two methods?</li>
   <li><b>RQ3:</b> How do computational cost and sensitivity to preprocessing and contamination-rate assumptions compare between the two methods?</li>
 </ol>
 
-<h2>Tasks</h2>
+<h2 id="dataset">Dataset</h2>
+<p>The project uses the <b><a href="https://www.kaggle.com/competitions/ieee-fraud-detection">IEEE-CIS Fraud Detection</a></b> dataset from Kaggle: identity and transaction features from an e-commerce fraud detection competition.</p>
+
+<h2 id="methods">Methods</h2>
+
+<div class="card">
+  <span class="tag">Isolation Forest</span>
+  <p style="margin:4px 0 0">Isolation Forest isolates observations by randomly partitioning the feature space. Rare and unusual observations tend to be isolated in fewer splits, producing higher anomaly scores.</p>
+</div>
+
+<div class="card">
+  <span class="tag">Local Outlier Factor</span>
+  <p style="margin:4px 0 0">LOF compares the local density around an observation with the density around its neighbors. An observation in a substantially less-dense region than its neighbors is treated as a local outlier.</p>
+</div>
+
+<div class="card">
+  <span class="tag">Autoencoders (stretch goal)</span>
+  <p style="margin:4px 0 0">An autoencoder is a neural network trained to reconstruct predominantly normal transaction data. A large reconstruction error can indicate an anomalous transaction. This method will be implemented if time and compute resources permit.</p>
+</div>
+
+<h2 id="results">Results</h2>
+<p>Evaluated on all 590,540 transactions, of which 20,663 (3.50%) are labelled fraud. Both methods are compared at the same review budget: the top 3.5% of scored transactions, which is 20,668 rows and matches the base rate.</p>
+
+<table class="results">
+  <thead>
+    <tr><th>Metric</th><th>Isolation Forest</th><th>LOF</th><th>Random</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>ROC-AUC</td><td class="win">0.7568</td><td>0.7134</td><td>0.5000</td></tr>
+    <tr><td>PR-AUC</td><td class="win">0.1379</td><td>0.0910</td><td>0.0350</td></tr>
+    <tr><td>Precision @ 3.5%</td><td class="win">23.38%</td><td>14.56%</td><td>3.50%</td></tr>
+    <tr><td>Recall @ 3.5%</td><td class="win">23.39%</td><td>14.57%</td><td>3.50%</td></tr>
+    <tr><td>Runtime, full dataset</td><td class="win">11.8 s</td><td>509.2 s</td><td>&ndash;</td></tr>
+  </tbody>
+</table>
+
+<div class="card">
+  <span class="tag">RQ1</span>
+  <p style="margin:4px 0 0">Both methods detect fraud without labels, and neither does it well. Isolation Forest reaches a PR-AUC of 0.1379 against a random baseline of 0.0350, a lift of 3.94&times;. LOF reaches 0.0910, a lift of 2.60&times;. Both rank fraud above chance, and both leave roughly three in four flagged transactions as false positives.</p>
+</div>
+
+<div class="card">
+  <span class="tag">RQ2</span>
+  <p style="margin:4px 0 0">Isolation Forest is ahead on every detection metric, but the two methods disagree far more than those numbers suggest. Of the 5,905 frauds caught at all, 3,967 (67%) are found by exactly one of the two. That is the strongest argument in these results for combining them.</p>
+  <figure class="result-fig">
+    <img src="assets/slides/catch-breakdown.png" alt="Bar chart of fraud caught by both methods, by Isolation Forest only, by LOF only, and missed by both">
+    <figcaption>Caught by both: 1,938 (9.4%). Isolation Forest only: 2,895 (14.0%). LOF only: 1,072 (5.2%). Missed by both: 14,758 (71.4%).</figcaption>
+  </figure>
+</div>
+
+<div class="card">
+  <span class="tag">RQ3</span>
+  <p style="margin:4px 0 0">Isolation Forest runs 43&times; faster and scales far better. It builds each tree from a fixed-size subsample, so cost grows about 1.2&times; each time the data doubles. LOF compares every point with its neighbours, so cost grows about 4.2&times; per doubling. Contamination moves the decision threshold rather than the ranking, so it changes review volume without changing ROC-AUC or PR-AUC.</p>
+  <figure class="result-fig">
+    <img src="assets/slides/runtime-scaling.png" alt="Left: log-scale runtime against transactions scored for Isolation Forest and LOF. Right: cost per transaction, 20 versus 862 microseconds">
+    <figcaption>Left: seconds to score, log scale. Right: cost per transaction on the full dataset, 20&nbsp;&micro;s against 862&nbsp;&micro;s.</figcaption>
+  </figure>
+</div>
+
+<div class="card">
+  <span class="tag">Why performance is bounded</span>
+  <p style="margin:4px 0 0">A UMAP projection of the feature space shows most fraud sitting <i>inside</i> the dense clusters of legitimate traffic rather than away from them. Isolation Forest flags tight compact groups, LOF flags scattered points, and the fraud both miss is not geometrically unusual at all. The 71.4% missed is a property of the data as much as of the methods.</p>
+  <figure class="result-fig">
+    <img src="assets/slides/umap-what-each-flagged.png" alt="Two UMAP panels on the same map: Isolation Forest flags dense compact groups, LOF flags scattered points, with true fraud circled">
+    <figcaption>Same UMAP map, two panels. Coloured dots are flagged transactions, circles are true fraud. Left: Isolation Forest, 1,846 flagged, 451 of them fraud. Right: Local Outlier Factor, 1,472 flagged, 372 of them fraud.</figcaption>
+  </figure>
+</div>
+
+<p><a href="slides.html">See slides &rarr;</a></p>
+
+<h2 id="archive">Archive</h2>
+<p>Material from the term, kept as a record. The program ran in Fall 2026 and the presentation was delivered on December 4, 2026.</p>
 
 <div class="card">
   <span class="tag">Presentation</span>
-  <p style="margin:4px 0 12px">Target date: December 2, 2026 (to be confirmed, could move to the 3rd, 4th, or 7th).</p>
+  <p style="margin:4px 0 12px">Delivered December 4, 2026, 4:40&ndash;5:00 pm.</p>
   <div class="readiness-bar">
     <div class="readiness-segment done" title="Week 1: Nov 2-8"></div>
-    <div class="readiness-segment in-progress" title="Week 2: Nov 9-15 (current)"></div>
-    <div class="readiness-segment" title="Week 3: Nov 16-22"></div>
-    <div class="readiness-segment" title="Week 4: Nov 23-29"></div>
-    <div class="readiness-segment" title="Week 5: Nov 30-Dec 2 (presentation)"></div>
+    <div class="readiness-segment done" title="Week 2: Nov 9-15"></div>
+    <div class="readiness-segment done" title="Week 3: Nov 16-22"></div>
+    <div class="readiness-segment done" title="Week 4: Nov 23-29"></div>
+    <div class="readiness-segment done" title="Week 5: Nov 30-Dec 4 (presentation delivered)"></div>
   </div>
-  <p style="margin:12px 0 0"><a href="presentation-plan.html">See the full meeting plan &rarr;</a></p>
+  <p style="margin:12px 0 0"><a href="slides.html">See slides &rarr;</a></p>
+  <p style="margin:8px 0 0"><a href="presentation-plan.html">See the full meeting plan &rarr;</a></p>
   <p style="margin:8px 0 0"><a href="presentation-outline.html">See the presentation outline &rarr;</a></p>
 </div>
 
-<p>Weekly tasks for the DRP, in order.</p>
+<p>The eight weekly tasks, in order.</p>
 
 <div class="task-grid">
 
@@ -281,36 +565,54 @@
   <p>Build the final slides and deliver the presentation.</p>
 </a>
 
-<div class="task-placeholder">More tasks will appear here as they're added.</div>
-
 </div>
 
-<h2>Methods</h2>
-
-<div class="card">
-  <span class="tag">Isolation Forest</span>
-  <p style="margin:4px 0 0">Isolation Forest isolates observations by randomly partitioning the feature space. Rare and unusual observations tend to be isolated in fewer splits, producing higher anomaly scores.</p>
-</div>
-
-<div class="card">
-  <span class="tag">Local Outlier Factor</span>
-  <p style="margin:4px 0 0">LOF compares the local density around an observation with the density around its neighbors. An observation in a substantially less-dense region than its neighbors is treated as a local outlier.</p>
-</div>
-
-<div class="card">
-  <span class="tag">Autoencoders (stretch goal)</span>
-  <p style="margin:4px 0 0">An autoencoder is a neural network trained to reconstruct predominantly normal transaction data. A large reconstruction error can indicate an anomalous transaction. This method will be implemented if time and compute resources permit.</p>
-</div>
-
-<h2>Dataset</h2>
-<p>The project uses the <b><a href="https://www.kaggle.com/competitions/ieee-fraud-detection">IEEE-CIS Fraud Detection</a></b> dataset from Kaggle: identity and transaction features from an e-commerce fraud detection competition.</p>
-
-<h2>License</h2>
+<h2 id="license">License</h2>
 <p>See <a href="LICENSE">LICENSE</a> for the repository license. Dataset licenses and terms are determined by the respective Kaggle dataset owners and must be reviewed before redistribution.</p>
 
 <img src="assets/uwaterloo_wim_transparent.png" alt="University of Waterloo and Women in Mathematics logos" style="height:32px;width:auto;display:block;margin:32px 0 0">
 
-<p class="updated">Last updated: 2026-11-11</p>
+<p class="updated">Last updated: 2026-12-04</p>
+
+<script>
+// Highlight the nav link for whichever section is currently on screen.
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.sidenav a'));
+  var sections = links
+    .map(function (a) { return document.querySelector(a.getAttribute('href')); })
+    .filter(Boolean);
+  if (!sections.length) return;
+
+  function setActive(id) {
+    links.forEach(function (a) {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+    });
+  }
+
+  // Pick the last section whose heading has scrolled past the top band.
+  function update() {
+    var marker = window.scrollY + 120;
+    var current = sections[0].id;
+    sections.forEach(function (s) {
+      if (s.offsetTop <= marker) current = s.id;
+    });
+    // At the very bottom of the page, force the final section.
+    if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) {
+      current = sections[sections.length - 1].id;
+    }
+    setActive(current);
+  }
+
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function () { update(); ticking = false; });
+  }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
+</script>
 
 </body>
 </html>
