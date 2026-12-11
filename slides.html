@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slides &ndash; Beyond Labels: Unsupervised Anomaly Detection for Financial Fraud</title>
+<style>
+  :root {
+    --dark: #241019;
+    --accent: #C2185B;
+    --accent-mid: #E91E8C;
+    --light-bg: #FCE4EC;
+    --card-bg: #FFFFFF;
+    --muted: #6a4a56;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    color: var(--dark);
+    background: var(--light-bg);
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 56px 32px 80px;
+    line-height: 1.6;
+  }
+  h1 {
+    font-size: 34px;
+    font-weight: 400;
+    margin-bottom: 8px;
+  }
+  h2 {
+    font-size: 24px;
+    font-weight: 400;
+    color: var(--accent);
+    margin-top: 48px;
+    border-bottom: 2px solid var(--accent-mid);
+    padding-bottom: 6px;
+  }
+  .subtitle {
+    font-family: Arial, Helvetica, sans-serif;
+    font-style: italic;
+    color: var(--muted);
+    font-size: 17px;
+    margin-top: 0;
+  }
+  .back-link {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .back-link:hover { text-decoration: underline; }
+
+  /* ---------- top bar links ---------- */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .topbar-links {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .gh-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--dark);
+    background: var(--card-bg);
+    border: 1px solid rgba(36,16,25,0.15);
+    border-radius: 999px;
+    padding: 7px 16px 7px 12px;
+    text-decoration: none;
+    transition: border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .gh-link:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 2px 6px rgba(36,16,25,0.1);
+  }
+  .gh-link svg { width: 20px; height: 20px; fill: currentColor; flex-shrink: 0; }
+
+  /* ---------- left navigation ---------- */
+  .sidenav {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--card-bg);
+  }
+  .sidenav-title {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 14px 0;
+  }
+  .sidenav ul { list-style: none; margin: 0; padding: 0; }
+  .sidenav a {
+    display: block;
+    padding: 8px 12px;
+    margin-bottom: 2px;
+    border-radius: 8px;
+    font-size: 14px;
+    color: var(--muted);
+    text-decoration: none;
+    border-left: 3px solid transparent;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .sidenav a:hover {
+    background: var(--light-bg);
+    color: var(--accent);
+    border-left-color: var(--accent-mid);
+  }
+  @media (min-width: 1100px) {
+    .sidenav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 232px;
+      height: 100vh;
+      overflow-y: auto;
+      padding: 56px 20px;
+      box-sizing: border-box;
+      border-right: 1px solid rgba(233,30,140,0.25);
+    }
+    body {
+      box-sizing: border-box;
+      max-width: 1244px;
+      margin-left: max(232px, calc(50% - 506px));
+      margin-right: auto;
+    }
+    /* text stays at a comfortable reading width, the deck does not */
+    body > h1, body > h2, body > p, body > .topbar {
+      max-width: 820px;
+    }
+  }
+  @media (max-width: 1099px) {
+    .sidenav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding: 10px 16px;
+      border-bottom: 1px solid rgba(233,30,140,0.25);
+      box-shadow: 0 1px 4px rgba(36,16,25,0.06);
+    }
+    .sidenav-title { display: none; }
+    .sidenav ul {
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .sidenav a {
+      white-space: nowrap;
+      margin-bottom: 0;
+      border-left: none;
+      border-bottom: 3px solid transparent;
+      border-radius: 8px 8px 0 0;
+    }
+    .sidenav a:hover {
+      border-left: none;
+      border-bottom-color: var(--accent);
+    }
+    body { padding-top: 24px; }
+  }
+
+  /* ---------- the embedded deck ---------- */
+  /* The deck breaks out of the text column: everything else keeps its
+     reading width, the slides get as much room as the window allows. */
+  .deck-wide {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+  .deck-frame {
+    width: 100%;
+    height: 700px;
+    border: 1px solid rgba(233,30,140,0.35);
+    border-radius: 14px;
+    background: var(--card-bg);
+    display: block;
+  }
+  @media (max-width: 900px) {
+    .deck-frame { height: 460px; }
+  }
+  .deck-actions {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    margin: 14px 0 0;
+  }
+  .btn {
+    display: inline-block;
+    background: var(--accent);
+    color: #FFFFFF;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 9px 18px;
+    border-radius: 999px;
+    margin-right: 8px;
+  }
+  .btn:hover { background: var(--accent-mid); }
+  .btn.secondary {
+    background: transparent;
+    color: var(--accent);
+    border: 2px solid var(--accent);
+    padding: 7px 16px;
+  }
+  .btn.secondary:hover { background: var(--light-bg); }
+
+  .updated {
+    font-family: Arial, Helvetica, sans-serif;
+    font-style: italic;
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 48px;
+  }
+</style>
+</head>
+<body>
+
+<nav class="sidenav" aria-label="Section navigation">
+  <p class="sidenav-title">On this page</p>
+  <ul>
+    <li><a href="index.html">&larr; Project home</a></li>
+    <li><a href="team.html">Team &rarr;</a></li>
+    <li><a href="#deck">The deck</a></li>
+  </ul>
+</nav>
+
+<div class="topbar">
+  <a class="back-link" href="index.html">&larr; Back to the project home</a>
+  <span class="topbar-links">
+    <a class="gh-link" href="https://github.com/Nafisatibrahim/unsupervised-fraud-detection-the-outliers" target="_blank" rel="noopener">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
+      GitHub code
+    </a>
+  </span>
+</div>
+
+<h1>Beyond Labels: Unsupervised Anomaly Detection for Financial Fraud</h1>
+<p class="subtitle">Final presentation, Women in Mathematics Directed Research Program, University of Waterloo.<br>
+Delivered December 4, 2026, 4:40&ndash;5:00&nbsp;pm.<br>
+Team: Olivia Comisso, Brooke Crichlow, Joyce Mai, Milly Chai.<br>
+Mentor: Nafisat Ibrahim.</p>
+
+<h2 id="deck">The deck</h2>
+
+<div class="deck-wide">
+  <object class="deck-frame" data="presentation/beyond-labels-slides.pdf#view=Fit" type="application/pdf">
+    <p style="padding:24px">Your browser cannot display the PDF inline.
+    <a href="presentation/beyond-labels-slides.pdf">Open the slides in a new tab</a>.</p>
+  </object>
+
+  <p class="deck-actions">
+    <a class="btn" href="presentation/beyond-labels-slides.pdf" target="_blank" rel="noopener">Open full screen</a>
+    <a class="btn secondary" href="presentation/beyond-labels-slides.pdf" download>Download PDF</a>
+  </p>
+</div>
+
+<p class="updated">Presentation delivered December 4, 2026. Page last updated: 2026-12-04.</p>
+
+</body>
+</html>
